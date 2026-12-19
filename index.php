@@ -118,7 +118,7 @@ require __DIR__ . '/includes/header.php';
 
         <div class="lg:col-span-5">
             <div class="bg-paper border border-paperBorder rounded-xl p-3">
-                <img src="<?= e($cardImg) ?>" alt="Mubashir Husen Manna Visiting Card" class="w-full rounded-lg object-cover aspect-[4/3]">
+                <img src="<?= e($cardImg) ?>" alt="Mubashir Husen Manna Visiting Card" class="w-full rounded-lg shadow-sm">
                 <p class="text-xs text-inkMuted mt-2 px-1">
                     <?= is_bn() ? 'চেম্বার কার্ড: ভাটিপাড়া বাজার, নার্গিস ফার্মেসি' : 'Chamber Card: Vatipara Bazar, Nargis Pharmacy' ?>
                 </p>
