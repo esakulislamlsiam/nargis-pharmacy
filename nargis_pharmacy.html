@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নার্গিস ফার্মেসি | মুবাশির হোসেন মান্না - Nargis Pharmacy</title>
+    <meta name="description" content="মুবাশির হোসেন মান্না - ডিপ্লোমা ইন প্যারামেডিকেল, মা ও শিশু বিষয়ে বিশেষ প্রশিক্ষণপ্রাপ্ত (Reg No: S-61031)। নার্গিস ফার্মেসি, ভাটিপাড়া বাজার।">
+
+    <!-- Google Fonts: Hind Siliguri (Headings) & Noto Sans Bengali (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tealCare: {
+                            DEFAULT: '#00796B',
+                            light: '#00897B',
+                            dark: '#005B4F',
+                        },
+                        softMint: {
+                            DEFAULT: '#E0F2F1',
+                            light: '#F2FAF9',
+                        },
+                        coralAlert: {
+                            DEFAULT: '#D32F2F',
+                            dark: '#B71C1C',
+                        },
+                        charcoal: '#212121',
+                    },
+                    fontFamily: {
+                        heading: ['"Hind Siliguri"', 'sans-serif'],
+                        body: ['"Noto Sans Bengali"', '"Hind Siliguri"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+            color: #212121;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        /* Subtle dots background pattern for Hero */
+        .hero-pattern {
+            background-color: #F2FAF9;
+            background-image: radial-gradient(rgba(0, 121, 107, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Smooth toast transition */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="bg-white text-charcoal antialiased pb-16 md:pb-0">
+
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-softMint">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-tealCare text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-solid fa-notes-medical text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-heading font-bold text-lg sm:text-xl text-tealCare">নার্গিস ফার্মেসি</span>
+                        <span class="block text-xs text-gray-500 font-medium">মুবাশির হোসেন মান্না</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-7 font-heading font-semibold text-gray-700">
+                    <a href="#home" class="hover:text-tealCare transition-colors">হোম</a>
+                    <a href="#about" class="hover:text-tealCare transition-colors">পরিচিতি</a>
+                    <a href="#services" class="hover:text-tealCare transition-colors">সেবাসমূহ</a>
+                    <a href="#schedule" class="hover:text-tealCare transition-colors">সময়সূচি</a>
+                    <a href="#contact" class="hover:text-tealCare transition-colors">যোগাযোগ</a>
+                </nav>
+
+                <!-- Prominent CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#appointment" class="hidden sm:inline-flex items-center gap-2 bg-tealCare hover:bg-tealCare-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>সিরিয়াল নিন</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl text-tealCare hover:bg-softMint transition-colors">
+                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Hamburger Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-softMint shadow-lg">
+            <div class="px-4 py-4 space-y-2 font-heading font-semibold">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-softMint text-charcoal">হোম</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-softMint text-charcoal">পরিচিতি</a>
+                <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-softMint text-charcoal">সেবাসমূহ</a>
+                <a href="#schedule" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-softMint text-charcoal">সময়সূচি</a>
+                <a href="#appointment" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-softMint text-tealCare">অনলাইনে সিরিয়াল নিন</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-softMint text-charcoal">যোগাযোগ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="hero-pattern py-12 lg:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white border border-tealCare/20 text-tealCare font-heading font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-5">
+                        <i class="fa-solid fa-certificate text-tealCare"></i>
+                        <span>Reg No: S-61031</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-charcoal leading-tight mb-5">
+                        মা ও শিশুর নিরাপদ <span class="text-tealCare">প্রাথমিক স্বাস্থ্যসেবা</span> এবং বিশ্বস্ত পরামর্শ কেন্দ্র
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        <strong class="text-tealCare font-bold">মুবাশির হোসেন মান্না</strong> <span class="text-gray-500 text-sm">(Mubashir Husen Manna)</span> — ডিপ্লোমা ইন প্যারামেডিকেল | মা ও শিশু বিষয়ে বিশেষ প্রশিক্ষণপ্রাপ্ত।
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#appointment" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-tealCare hover:bg-tealCare-dark text-white font-heading font-semibold text-base sm:text-lg px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span>অনলাইনে সিরিয়াল নিন</span>
+                        </a>
+                        <a href="tel:01737323512" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-red-50 text-coralAlert border-2 border-coralAlert font-heading font-semibold text-base sm:text-lg px-7 py-3 rounded-full shadow-sm transition-all">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <span>সরাসরি কল করুন: 01737-323512</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Welcoming Medical Illustration Card with Floating Badges -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <div class="bg-white rounded-3xl shadow-2xl border border-softMint p-6 sm:p-8 text-center relative overflow-hidden">
+                            <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-tealCare via-emerald-400 to-tealCare-dark"></div>
+                            
+                            <!-- Clean Welcoming Vector Illustration (Mother & Child + Care Cross) -->
+                            <div class="w-44 h-44 mx-auto my-4 rounded-full bg-softMint flex items-center justify-center border-4 border-white shadow-inner">
+                                <svg viewBox="0 0 120 120" class="w-28 h-28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Healthcare Care Illustration">
+                                    <circle cx="60" cy="60" r="54" fill="#E0F2F1"/>
+                                    <!-- Shield / Heart Base -->
+                                    <path d="M60 98C60 98 28 79 28 50C28 36 39 26 51 26C56 26 59 29 60 31C61 29 64 26 69 26C81 26 92 36 92 50C92 79 60 98 60 98Z" fill="#FFFFFF" stroke="#00796B" stroke-width="4" stroke-linejoin="round"/>
+                                    <!-- Medical Cross -->
+                                    <rect x="54" y="42" width="12" height="32" rx="3" fill="#00796B"/>
+                                    <rect x="44" y="52" width="32" height="12" rx="3" fill="#00796B"/>
+                                    <!-- Small Coral Pulse Dot -->
+                                    <circle cx="88" cy="28" r="8" fill="#D32F2F"/>
+                                    <path d="M84 28H92M88 24V32" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-heading font-bold text-xl text-tealCare">মুবাশির হোসেন মান্না</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">মা ও শিশু বিষয়ে বিশেষ প্রশিক্ষণপ্রাপ্ত</p>
+                        </div>
+
+                        <!-- Floating Badge 1 -->
+                        <div class="absolute -top-4 -left-2 sm:-left-6 bg-white border border-tealCare/20 shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-softMint text-tealCare flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-nurse text-base"></i>
+                            </div>
+                            <span class="font-heading font-bold text-xs sm:text-sm text-charcoal">ডিপ্লোমা ইন প্যারামেডিকেল</span>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="absolute -bottom-4 -right-2 sm:-right-5 bg-white border border-coralAlert/25 shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-red-50 text-coralAlert flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-base"></i>
+                            </div>
+                            <span class="font-heading font-bold text-xs sm:text-sm text-charcoal">ভাটিপাড়া বাজার, নার্গিস ফার্মেসি</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. QUICK TRUST BAR (4 CARDS) ==================== -->
+    <section class="relative -mt-6 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-softMint flex items-start gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-softMint text-tealCare flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-charcoal text-base">যোগ্যতা</h3>
+                    <p class="text-sm text-gray-600 mt-1">ডিপ্লোমা ইন প্যারামেডিকেল</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-softMint flex items-start gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-softMint text-tealCare flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-hands-holding-child text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-charcoal text-base">বিশেষ প্রশিক্ষণ</h3>
+                    <p class="text-sm text-gray-600 mt-1">মা ও শিশু বিষয়ে বিশেষ প্রশিক্ষণপ্রাপ্ত</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-softMint flex items-start gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-softMint text-tealCare flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-id-card text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-charcoal text-base">নিবন্ধন নম্বর</h3>
+                    <p class="text-sm text-gray-600 mt-1 font-semibold">S-61031</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-softMint flex items-start gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-red-50 text-coralAlert flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-prescription-bottle-medical text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-charcoal text-base">চেম্বার</h3>
+                    <p class="text-sm text-gray-600 mt-1">ভাটিপাড়া বাজার, নার্গিস ফার্মেসি</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT & CORE CREDENTIALS ==================== -->
+    <section id="about" class="py-14 lg:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-softMint-light rounded-3xl p-8 sm:p-12 border border-softMint shadow-sm text-center">
+                <span class="inline-block bg-white border border-tealCare/20 text-tealCare font-heading font-semibold text-xs sm:text-sm px-4 py-1 rounded-full mb-4">পরিচিতি ও দায়বদ্ধতা</span>
+                <h2 class="text-2xl sm:text-3xl font-heading font-bold text-charcoal mb-4">আপনার এলাকার বিশ্বস্ত প্রাথমিক স্বাস্থ্যসেবা</h2>
+                <p class="text-gray-700 leading-relaxed text-base sm:text-lg max-w-3xl mx-auto">
+                    <strong>মুবাশির হোসেন মান্না</strong> (ডিপ্লোমা ইন প্যারামেডিকেল, <strong>Reg No: S-61031</strong>) মা ও শিশুদের স্বাস্থ্যসেবায় বিশেষ প্রশিক্ষণপ্রাপ্ত একজন নিবেদিতপ্রাণ স্বাস্থ্যকর্মী। <strong>ভাটিপাড়া বাজারের নার্গিস ফার্মেসিতে</strong> তিনি স্থানীয় পরিবার, মা, নবজাতক শিশু এবং সাধারণ রোগীদের জন্য আন্তরিকতা, নিরাপত্তা ও সঠিক পরামর্শের মাধ্যমে প্রাথমিক চিকিৎসাসেবা প্রদান করে আসছেন। প্রয়োজনীয় ক্ষেত্রে রোগীদের সঠিক বিশেষজ্ঞ চিকিৎসকের কাছে রেফার করে তিনি সবার আস্থা অর্জন করেছেন।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 4 CORE SERVICES GRID ==================== -->
+    <section id="services" class="py-14 lg:py-20 bg-softMint-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block bg-white border border-tealCare/20 text-tealCare font-heading font-semibold text-sm px-4 py-1 rounded-full mb-3">সেবাসমূহ</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-bold text-charcoal">আমাদের প্রধান <span class="text-tealCare">স্বাস্থ্যসেবাসমূহ</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-softMint transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-softMint text-tealCare group-hover:bg-tealCare group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-hands-holding-child text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal mb-2">মা ও শিশুর স্বাস্থ্যসেবা</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        গর্ভকালীন প্রাথমিক পরামর্শ, নবজাতক ও শিশুদের জ্বর, সর্দি-কাশি ও পুষ্টি বিষয়ক যত্ন।
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-softMint transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-softMint text-tealCare group-hover:bg-tealCare group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-stethoscope text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal mb-2">প্রাথমিক চিকিৎসা ও পরামর্শ</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        সাধারণ রোগের প্রাথমিক নির্ণয়, প্রয়োজনীয় ব্যবস্থাপত্র ও নিয়মিত ফলো-আপ।
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-softMint transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-softMint text-tealCare group-hover:bg-tealCare group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-capsules text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal mb-2">মেডিসিন ও ফার্মেসি সেবা</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        নার্গিস ফার্মেসি থেকে সঠিক ও মানসম্মত ওষুধ সরবরাহ ও সেবনবিধি বুঝিয়ে দেওয়া।
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-softMint transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-coralAlert group-hover:bg-coralAlert group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-kit-medical text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal mb-2">জরুরি প্রাথমিক সহায়তা</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        যেকোনো জরুরি অবস্থায় প্রাথমিক সেবা ও প্রয়োজনে বিশেষজ্ঞ ডাক্তারের কাছে রেফারেন্স।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. VISITING HOURS & SERIAL INFO CARD ==================== -->
+    <section id="schedule" class="py-14 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-tealCare text-white rounded-3xl p-8 sm:p-10 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1 rounded-full text-xs font-heading font-semibold">
+                        <i class="fa-regular fa-clock text-amber-300"></i>
+                        <span>প্রতিদিন খোলা</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl">রোগী দেখার সময়সূচি</h2>
+                    <div class="space-y-3 text-sm sm:text-base text-teal-50">
+                        <div class="flex items-center justify-between border-b border-white/20 pb-2">
+                            <span>সকালের সময়</span>
+                            <span class="font-heading font-bold text-amber-200">সকাল ৯টা - দুপুর ১টা</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/20 pb-2">
+                            <span>বিকালের সময়</span>
+                            <span class="font-heading font-bold text-amber-200">বিকাল ৪টা - রাত ৯টা</span>
+                        </div>
+                        <p class="text-xs text-teal-100/80 pt-1">* প্রয়োজন অনুযায়ী সময়সূচি পরিবর্তিত হতে পারে; আসার আগে ফোনে নিশ্চিত হওয়া উত্তম।</p>
+                    </div>
+                </div>
+
+                <div class="bg-white text-charcoal rounded-2xl p-6 shadow-md space-y-4">
+                    <div>
+                        <span class="text-xs font-heading font-semibold text-gray-500 uppercase tracking-wide">চেম্বারের ঠিকানা</span>
+                        <p class="font-heading font-bold text-lg text-tealCare mt-0.5">নার্গিস ফার্মেসি (Nargis Pharmacy)</p>
+                        <p class="text-sm text-gray-600">ভাটিপাড়া বাজার (Vatipara Bazar)</p>
+                    </div>
+                    <div class="border-t border-gray-100 pt-3">
+                        <span class="text-xs font-heading font-semibold text-gray-500">সিরিয়াল ও পরামর্শের জন্য</span>
+                        <a href="tel:01737323512" class="block font-heading font-bold text-2xl text-coralAlert hover:underline mt-0.5">
+                            <i class="fa-solid fa-phone mr-2 text-lg"></i>01737-323512
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. WHATSAPP APPOINTMENT FORM ==================== -->
+    <section id="appointment" class="py-14 lg:py-20 bg-softMint-light">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-softMint overflow-hidden">
+                <div class="bg-tealCare text-white p-6 sm:p-8 text-center">
+                    <h2 class="text-2xl sm:text-3xl font-heading font-bold">অনলাইনে সিরিয়াল নিন</h2>
+                    <p class="text-teal-100 text-sm sm:text-base mt-1">নিচের সহজ ফর্মটি পূরণ করে সরাসরি WhatsApp-এ সিরিয়াল কনফার্ম করুন</p>
+                </div>
+
+                <form id="booking-form" class="p-6 sm:p-10 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="patient-name" class="block font-heading font-semibold text-charcoal mb-1.5">রোগীর নাম *</label>
+                            <input type="text" id="patient-name" required placeholder="আপনার পূর্ণ নাম লিখুন"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-tealCare focus:ring-2 focus:ring-tealCare/20 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="patient-phone" class="block font-heading font-semibold text-charcoal mb-1.5">মোবাইল নম্বর *</label>
+                            <input type="tel" id="patient-phone" required placeholder="017XX-XXXXXX"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-tealCare focus:ring-2 focus:ring-tealCare/20 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="patient-issue" class="block font-heading font-semibold text-charcoal mb-1.5">বয়স ও সমস্যা (সংক্ষেপে) *</label>
+                            <input type="text" id="patient-issue" required placeholder="যেমন: শিশু, ৫ বছর, জ্বর ও সর্দি"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-tealCare focus:ring-2 focus:ring-tealCare/20 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="preferred-time" class="block font-heading font-semibold text-charcoal mb-1.5">পছন্দের সময় *</label>
+                            <select id="preferred-time" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-tealCare focus:ring-2 focus:ring-tealCare/20 outline-none transition-all">
+                                <option value="সকাল (৯টা - দুপুর ১টা)">সকাল (৯টা - দুপুর ১টা)</option>
+                                <option value="বিকাল (৪টা - রাত ৯টা)">বিকাল (৪টা - রাত ৯টা)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Note -->
+                    <div class="flex items-center gap-2.5 bg-softMint-light text-tealCare px-4 py-3 rounded-xl text-xs sm:text-sm font-medium border border-tealCare/15">
+                        <i class="fa-solid fa-lock text-base shrink-0"></i>
+                        <span>আপনার সকল তথ্য ও রোগের বিবরণ সম্পূর্ণ গোপন রাখা হয়।</span>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-bold text-lg py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>WhatsApp-এ সিরিয়াল কনফার্ম করুন</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CLEAN FOOTER ==================== -->
+    <footer id="contact" class="bg-tealCare-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8 pb-8 border-b border-white/15 text-center md:text-left">
+                <div class="space-y-2">
+                    <h3 class="font-heading font-bold text-2xl">নার্গিস ফার্মেসি (Nargis Pharmacy)</h3>
+                    <p class="text-teal-100 text-sm">মুবাশির হোসেন মান্না | ডিপ্লোমা ইন প্যারামেডিকেল | Reg No: S-61031</p>
+                    <p class="text-teal-100 text-sm"><i class="fa-solid fa-location-dot mr-1.5 text-amber-300"></i>ভাটিপাড়া বাজার (Vatipara Bazar)</p>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-sm text-teal-100 font-medium">সরাসরি কল বা WhatsApp-এ যোগাযোগ করুন:</p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-end gap-3">
+                        <a href="tel:01737323512" class="inline-flex items-center gap-2 bg-coralAlert hover:bg-coralAlert-dark text-white font-heading font-semibold px-5 py-2.5 rounded-full shadow transition-all">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>01737-323512</span>
+                        </a>
+                        <a href="https://wa.me/8801737323512" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-semibold px-5 py-2.5 rounded-full shadow transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs sm:text-sm text-teal-100/80">
+                <p>&copy; ২০২৬ নার্গিস ফার্মেসি ও মুবাশির হোসেন মান্না | সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 9. MOBILE STICKY BOTTOM BAR ==================== -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] px-3 py-2.5">
+        <div class="grid grid-cols-2 gap-3">
+            <a href="tel:01737323512" class="flex items-center justify-center gap-2 bg-coralAlert text-white font-heading font-semibold text-sm py-2.5 rounded-xl shadow-sm active:scale-95 transition-transform">
+                <i class="fa-solid fa-phone"></i>
+                <span>কল করুন (01737-323512)</span>
+            </a>
+            <a href="#appointment" class="flex items-center justify-center gap-2 bg-[#25D366] text-white font-heading font-semibold text-sm py-2.5 rounded-xl shadow-sm active:scale-95 transition-transform">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>WhatsApp / সিরিয়াল</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-24 right-4 z-50 max-w-sm bg-tealCare text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none translate-y-2">
+        <i class="fa-solid fa-circle-check text-xl shrink-0"></i>
+        <span id="toast-message" class="text-sm font-medium">আপনার সিরিয়ালের তথ্য প্রস্তুত হয়েছে! WhatsApp খুলছে...</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Mobile Hamburger Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-xmark');
+            });
+        });
+
+        // Toast Helper Function
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 4000);
+        }
+
+        // Handle Appointment Form Submission -> Validation + Toast + WhatsApp Link
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('patient-name').value.trim();
+            const phone = document.getElementById('patient-phone').value.trim();
+            const issue = document.getElementById('patient-issue').value.trim();
+            const time = document.getElementById('preferred-time').value;
+
+            if (!name || !phone || !issue) {
+                showToast('অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য পূরণ করুন।');
+                return;
+            }
+
+            const message = `আসসালামু আলাইকুম, আমি নার্গিস ফার্মেসিতে (মুবাশির হোসেন মান্না) সিরিয়াল নিতে চাই।\n\nরোগীর নাম: ${name}\nমোবাইল নম্বর: ${phone}\nবয়স ও সমস্যা: ${issue}\nপছন্দের সময়: ${time}`;
+            const whatsappUrl = `https://wa.me/8801737323512?text=${encodeURIComponent(message)}`;
+
+            showToast('আপনার সিরিয়ালের তথ্য প্রস্তুত হয়েছে! WhatsApp-এ পাঠানো হচ্ছে...');
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>

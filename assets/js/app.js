@@ -1,0 +1,185 @@
+(function () {
+    const body = document.body;
+    const isStatic = body.dataset.staticMode === '1';
+    const lang = body.dataset.lang || 'bn';
+    const waNumber = body.dataset.waNumber || '8801737323512';
+
+    // 1. Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (menuIcon) {
+                menuIcon.classList.toggle('fa-bars');
+                menuIcon.classList.toggle('fa-xmark');
+            }
+        });
+    }
+
+    // 2. FAQ Accordion
+    document.querySelectorAll('[data-faq-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const panel = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (icon) icon.classList.toggle('rotate-180');
+        });
+    });
+
+    // 3. Service Search
+    const searchInput = document.getElementById('np-service-search');
+    const serviceCards = document.querySelectorAll('[data-service-card]');
+    if (searchInput && serviceCards.length > 0) {
+        searchInput.addEventListener('input', () => {
+            const term = searchInput.value.trim().toLowerCase();
+            serviceCards.forEach((card) => {
+                const kw = (card.dataset.keywords || card.textContent || '').toLowerCase();
+                card.classList.toggle('hidden', term !== '' && !kw.includes(term));
+            });
+        });
+    }
+
+    // 4. Smart Booking Form (Quick WhatsApp + Static Preview Fallback)
+    const bookingForm = document.getElementById('np-booking-form');
+    if (bookingForm) {
+        const quickWaBtn = document.getElementById('np-quick-wa-btn');
+
+        function buildWaText(serialCode) {
+            const name = bookingForm.querySelector('[name="name"]')?.value.trim() || '';
+            const phone = bookingForm.querySelector('[name="phone"]')?.value.trim() || '';
+            const date = bookingForm.querySelector('[name="date"]')?.value || '';
+            const slotEl = bookingForm.querySelector('[name="time_slot"]');
+            const slotText = slotEl ? slotEl.options[slotEl.selectedIndex].text.split('(')[0].trim() : '';
+            const service = bookingForm.querySelector('[name="service"]')?.value || '';
+            const issue = bookingForm.querySelector('[name="issue"]')?.value.trim() || '';
+
+            if (lang === 'bn') {
+                return `আসসালামু আলাইকুম, আমি নার্গিস ফার্মেসিতে (মুবাশির হোসেন মান্না) সিরিয়াল নিতে চাই।\n`
+                    + (serialCode ? `সিরিয়াল কোড: ${serialCode}\n` : '')
+                    + `রোগীর নাম: ${name}\nমোবাইল: ${phone}\nসেবা: ${service}\nতারিখ: ${date} (${slotText})\nবয়স ও সমস্যা: ${issue}`;
+            }
+            return `Assalamu Alaikum, I would like to book an appointment at Nargis Pharmacy (Mubashir Husen Manna).\n`
+                + (serialCode ? `Serial Code: ${serialCode}\n` : '')
+                + `Patient: ${name}\nMobile: ${phone}\nService: ${service}\nDate: ${date} (${slotText})\nIssue: ${issue}`;
+        }
+
+        if (quickWaBtn) {
+            quickWaBtn.addEventListener('click', () => {
+                if (!bookingForm.reportValidity()) return;
+                window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(buildWaText(''))}`, '_blank', 'noopener,noreferrer');
+            });
+        }
+
+        if (isStatic) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!bookingForm.reportValidity()) return;
+                const name = bookingForm.querySelector('[name="name"]').value.trim();
+                const phone = bookingForm.querySelector('[name="phone"]').value.trim();
+                const date = bookingForm.querySelector('[name="date"]').value;
+                const slotEl = bookingForm.querySelector('[name="time_slot"]');
+                const slotText = slotEl.options[slotEl.selectedIndex].text.split('(')[0].trim();
+                const service = bookingForm.querySelector('[name="service"]').value;
+                const issue = bookingForm.querySelector('[name="issue"]').value.trim();
+
+                const store = JSON.parse(localStorage.getItem('np_appointments') || '[]');
+                const token = store.filter((x) => x.date === date).length + 1;
+                const serialCode = `NP-${date.replace(/-/g, '').slice(2)}-${String(token).padStart(2, '0')}`;
+                store.unshift({ serial_code: serialCode, token_number: token, name, phone, date, time_slot: slotText, service, issue, status: 'pending' });
+                localStorage.setItem('np_appointments', JSON.stringify(store));
+
+                const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(buildWaText(serialCode))}`;
+                const card = bookingForm.closest('.bg-white.rounded-3xl');
+                if (card) {
+                    card.innerHTML = `
+                        <div class="p-6 sm:p-10 text-center space-y-5">
+                            <div class="w-16 h-16 rounded-full bg-softMint text-tealCare mx-auto flex items-center justify-center text-3xl">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-2xl text-tealCare">${lang === 'bn' ? 'আপনার সিরিয়াল টোকেন তৈরি হয়েছে!' : 'Serial Token Confirmed!'}</h3>
+                            <div class="max-w-md mx-auto bg-softMint-light border-2 border-dashed border-tealCare/40 rounded-2xl p-5 text-left space-y-2 text-sm">
+                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'সিরিয়াল কোড:' : 'Serial Code:'}</span><strong class="text-tealCare text-base">${serialCode}</strong></div>
+                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'রোগীর নাম:' : 'Patient:'}</span><strong>${name}</strong></div>
+                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'মোবাইল:' : 'Phone:'}</span><strong>${phone}</strong></div>
+                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'তারিখ ও সময়:' : 'Date & Slot:'}</span><strong>${date} (${slotText})</strong></div>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-heading font-bold px-6 py-3 rounded-xl shadow">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i><span>${lang === 'bn' ? 'WhatsApp-এ পাঠান' : 'Send via WhatsApp'}</span>
+                                </a>
+                                <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 bg-white border border-tealCare text-tealCare font-heading font-semibold px-6 py-3 rounded-xl">
+                                    <i class="fa-solid fa-print"></i><span>${lang === 'bn' ? 'প্রিন্ট করুন' : 'Print Slip'}</span>
+                                </button>
+                            </div>
+                        </div>`;
+                }
+            });
+        }
+    }
+
+    // 5. Static Serial Tracker
+    const trackForm = document.getElementById('np-track-form');
+    if (trackForm && isStatic) {
+        trackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = (trackForm.querySelector('[name="q"]')?.value || '').trim().toUpperCase();
+            const box = document.getElementById('np-track-results');
+            if (!box || !q) return;
+            const store = JSON.parse(localStorage.getItem('np_appointments') || '[]');
+            const matches = store.filter((x) => (x.serial_code || '').toUpperCase() === q || (x.phone || '').includes(q));
+            if (matches.length === 0) {
+                box.innerHTML = `<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-5 text-center text-sm">${
+                    lang === 'bn' ? 'কোনো সিরিয়াল পাওয়া যায়নি।' : 'No matching appointment found.'
+                }</div>`;
+            } else {
+                box.innerHTML = matches.map((m) => `
+                    <div class="bg-white border border-softMint rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold bg-softMint text-tealCare px-3 py-1 rounded-full">${m.serial_code}</span>
+                            <h4 class="font-heading font-bold text-lg mt-2">${m.name} (${m.phone})</h4>
+                            <p class="text-sm text-gray-600">${m.service} • ${m.date} (${m.time_slot})</p>
+                        </div>
+                        <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                            ${lang === 'bn' ? 'অপেক্ষমাণ (Pending)' : 'Pending Review'}
+                        </span>
+                    </div>`).join('');
+            }
+        });
+    }
+
+    // 6. Static Contact Form Fallback
+    const contactForm = document.getElementById('np-contact-form');
+    if (contactForm && isStatic) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!contactForm.reportValidity()) return;
+            const name = contactForm.querySelector('[name="name"]')?.value.trim() || '';
+            const phone = contactForm.querySelector('[name="phone"]')?.value.trim() || '';
+            const message = contactForm.querySelector('[name="message"]')?.value.trim() || '';
+            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nMessage: ${message}`)}`;
+            contactForm.outerHTML = `
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl p-6 space-y-3">
+                    <strong class="font-heading text-lg block">${lang === 'bn' ? 'বার্তা প্রস্তুত হয়েছে!' : 'Message Ready!'}</strong>
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] text-white font-heading font-bold px-6 py-3 rounded-xl shadow">
+                        <i class="fa-brands fa-whatsapp text-xl"></i><span>${lang === 'bn' ? 'WhatsApp-এ পাঠান' : 'Send via WhatsApp'}</span>
+                    </a>
+                </div>`;
+        });
+    }
+
+    // 7. URL ?service= Pre-fill
+    const params = new URLSearchParams(window.location.search);
+    const preSrv = params.get('service');
+    const srvSel = document.getElementById('np-service-select');
+    if (preSrv && srvSel) {
+        for (const opt of srvSel.options) {
+            if (opt.value === preSrv || opt.text.toLowerCase().includes(preSrv.toLowerCase())) {
+                opt.selected = true;
+                break;
+            }
+        }
+    }
+})();
