@@ -50,10 +50,10 @@ $slots = get_time_slots();
 require __DIR__ . '/includes/header.php';
 ?>
 
-<section class="py-12 lg:py-16 bg-softMint-light">
+<section class="py-12 lg:py-16 bg-paper">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <?php if (!empty($errors)): ?>
-            <div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl p-5 text-sm space-y-1">
+            <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-sm space-y-1">
                 <?php foreach ($errors as $err): ?>
                     <p><i class="fa-solid fa-triangle-exclamation mr-1"></i><?= e($err) ?></p>
                 <?php endforeach; ?>
@@ -67,39 +67,36 @@ require __DIR__ . '/includes/header.php';
                 : "Assalamu Alaikum, I booked an appointment at Nargis Pharmacy.\nSerial: {$bookedRecord['serial_code']}\nToken: #{$bookedRecord['token_number']}\nPatient: {$bookedRecord['name']}\nPhone: {$bookedRecord['phone']}\nDate: {$bookedRecord['date']} ({$slotLabel})\nIssue: {$bookedRecord['issue']}";
             $waUrl = 'https://wa.me/' . CLINIC_CONFIG['whatsapp_intl'] . '?text=' . rawurlencode($waMsg);
         ?>
-            <div class="bg-white rounded-3xl shadow-xl border-2 border-tealCare/30 p-6 sm:p-10 print-only-card">
-                <div class="text-center space-y-3 pb-6 border-b border-dashed border-gray-300">
-                    <div class="w-16 h-16 rounded-full bg-softMint text-tealCare mx-auto flex items-center justify-center text-3xl no-print">
-                        <i class="fa-solid fa-circle-check"></i>
+            <div class="bg-white rounded-xl border border-paperBorder shadow-sm p-6 sm:p-8 print-only-card">
+                <div class="pb-5 border-b border-dashed border-stone-300 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-apothecary uppercase"><?= e(t('brandName')) ?></span>
+                        <h1 class="font-heading font-bold text-2xl text-ink mt-1">
+                            <?= is_bn() ? 'আপনার সিরিয়াল স্লিপ' : 'Your Appointment Slip' ?>
+                        </h1>
                     </div>
-                    <h1 class="font-heading font-bold text-2xl sm:text-3xl text-tealCare">
-                        <?= is_bn() ? 'সিরিয়াল বুকিং সফল হয়েছে!' : 'Serial Token Confirmed!' ?>
-                    </h1>
+                    <div class="text-right">
+                        <span class="text-xs text-inkMuted block"><?= is_bn() ? 'টোকেন নং' : 'Token' ?></span>
+                        <strong class="text-2xl font-heading text-brickAlert">#<?= e(bn_digits(str_pad((string) $bookedRecord['token_number'], 2, '0', STR_PAD_LEFT))) ?></strong>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 text-sm">
-                    <div class="bg-softMint-light rounded-2xl p-4 border border-softMint">
-                        <span class="text-xs text-gray-500 block"><?= is_bn() ? 'সিরিয়াল কোড' : 'Serial Code' ?></span>
-                        <strong class="text-2xl font-heading text-tealCare"><?= e($bookedRecord['serial_code']) ?></strong>
-                    </div>
-                    <div class="bg-softMint-light rounded-2xl p-4 border border-softMint">
-                        <span class="text-xs text-gray-500 block"><?= is_bn() ? 'টোকেন নম্বর' : 'Token Number' ?></span>
-                        <strong class="text-2xl font-heading text-coralAlert">#<?= e(bn_digits(str_pad((string) $bookedRecord['token_number'], 2, '0', STR_PAD_LEFT))) ?></strong>
-                    </div>
-                    <div class="p-3 bg-gray-50 rounded-xl"><span class="text-gray-500 block text-xs"><?= is_bn() ? 'রোগীর নাম' : 'Patient' ?></span><strong><?= e($bookedRecord['name']) ?></strong></div>
-                    <div class="p-3 bg-gray-50 rounded-xl"><span class="text-gray-500 block text-xs"><?= is_bn() ? 'মোবাইল' : 'Phone' ?></span><strong><?= e($bookedRecord['phone']) ?></strong></div>
-                    <div class="p-3 bg-gray-50 rounded-xl"><span class="text-gray-500 block text-xs"><?= is_bn() ? 'তারিখ ও সময়' : 'Date & Slot' ?></span><strong><?= e($bookedRecord['date']) ?> • <?= e($slotLabel) ?></strong></div>
-                    <div class="p-3 bg-gray-50 rounded-xl"><span class="text-gray-500 block text-xs"><?= is_bn() ? 'বয়স ও সমস্যা' : 'Issue' ?></span><strong><?= e($bookedRecord['issue']) ?></strong></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 py-5 text-sm">
+                    <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'সিরিয়াল কোড' : 'Serial Code' ?></span><strong class="text-apothecary text-base"><?= e($bookedRecord['serial_code']) ?></strong></div>
+                    <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'রোগীর নাম' : 'Patient' ?></span><strong><?= e($bookedRecord['name']) ?></strong></div>
+                    <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'মোবাইল' : 'Phone' ?></span><strong><?= e($bookedRecord['phone']) ?></strong></div>
+                    <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'তারিখ ও সময়' : 'Date & Slot' ?></span><strong><?= e($bookedRecord['date']) ?> • <?= e($slotLabel) ?></strong></div>
+                    <div class="sm:col-span-2 p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'বয়স ও সমস্যা' : 'Issue' ?></span><strong><?= e($bookedRecord['issue']) ?></strong></div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 no-print">
+                <div class="flex flex-col sm:flex-row gap-3 pt-2 no-print">
                     <a href="<?= e($waUrl) ?>" target="_blank" rel="noopener noreferrer"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-heading font-bold px-6 py-3.5 rounded-xl shadow">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                        <span><?= is_bn() ? 'WhatsApp-এ কনফার্ম করুন' : 'Confirm on WhatsApp' ?></span>
+                       class="inline-flex items-center justify-center gap-2 bg-[#1F8A4C] text-white font-heading font-bold text-sm px-5 py-3 rounded-lg">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span><?= is_bn() ? 'WhatsApp-এ পাঠান' : 'Send via WhatsApp' ?></span>
                     </a>
                     <button type="button" onclick="window.print()"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border-2 border-tealCare text-tealCare font-heading font-semibold px-6 py-3 rounded-xl">
+                            class="inline-flex items-center justify-center gap-2 bg-white border border-paperBorder text-ink font-heading font-semibold text-sm px-5 py-3 rounded-lg">
                         <i class="fa-solid fa-print"></i>
                         <span><?= is_bn() ? 'স্লিপ প্রিন্ট করুন' : 'Print Slip' ?></span>
                     </button>
